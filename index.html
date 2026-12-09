@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tracking Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; }
+    button { padding: 10px 16px; margin: 6px 6px 6px 0; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Tracking Demo</h1>
+  <p>A small practice page for learning web analytics.</p>
+
+  <h2>Buttons</h2>
+  <button id="add-to-basket">Add to basket</button>
+  <button id="subscribe">Subscribe</button>
+
+  <h2>Link</h2>
+  <a href="https://www.tesco.com" target="_blank" rel="noopener">Visit an external site</a>
+
+  <script>
+  // 1. Create the dataLayer (the notepad) if it doesn't exist yet
+  window.dataLayer = window.dataLayer || [];
+
+  // 2. Helper function: write one event to the notepad
+  function trackEvent(eventName, details) {
+    window.dataLayer.push({
+      event: eventName,
+      ...details
+    });
+  }
+
+  // 3. Listen for clicks and write an event for each
+  document.getElementById('add-to-basket').addEventListener('click', function () {
+    trackEvent('button_click', { button_name: 'add_to_basket' });
+  });
+
+  document.getElementById('subscribe').addEventListener('click', function () {
+    trackEvent('button_click', { button_name: 'subscribe' });
+  });
+
+  document.querySelector('a[target="_blank"]').addEventListener('click', function (e) {
+    trackEvent('outbound_link_click', { link_url: e.currentTarget.href });
+  });
+</script>
+</body>
+</html>
